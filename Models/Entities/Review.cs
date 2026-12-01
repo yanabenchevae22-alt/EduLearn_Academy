@@ -3,7 +3,7 @@
 public class Review
 {
 
-    public class Review
+    public class Review : IEntities
     {
         [Key]
         public int Id { get; set; }

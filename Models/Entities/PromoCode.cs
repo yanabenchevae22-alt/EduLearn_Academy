@@ -3,7 +3,7 @@
 public class PromoCode
 {
 
-    public class PromoCode
+    public class PromoCode : IEntities
     {
         [Key]
         public int Id { get; set; }

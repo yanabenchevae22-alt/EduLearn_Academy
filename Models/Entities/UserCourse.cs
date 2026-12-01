@@ -1,6 +1,6 @@
 ﻿using System;
 
-public class UserCourse
+public class UserCourse : IEntities
 {
 
     [PrimaryKey(nameof(IdUser), nameof(TheIdCourse))]

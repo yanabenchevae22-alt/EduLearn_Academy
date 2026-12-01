@@ -3,7 +3,7 @@
 public class Enrollement
 {
 
-    public class Enrollment
+    public class Enrollment : IEntities
     {
         [Key]
         public int Id { get; set; }
