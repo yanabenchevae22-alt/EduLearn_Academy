@@ -1,6 +1,6 @@
 ﻿using System;
 
-public class Role
+public class Role : IEntities
 {
 
 

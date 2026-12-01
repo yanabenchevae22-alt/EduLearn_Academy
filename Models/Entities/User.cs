@@ -3,9 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace EduLearn_Academy.Models
 {
-    public class User
-    {
-
+    public class User 
 
         public class User
         {

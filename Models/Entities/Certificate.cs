@@ -3,7 +3,7 @@
 public class Certificate
 {
 
-    public class Certificate
+    public class Certificate : IEntities
     {
         [Key]
         public int Id { get; set; }

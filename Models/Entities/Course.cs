@@ -1,6 +1,6 @@
 ﻿using System;
 
-public class Course
+public class Course : IEntities
 {
 	public Course()
 	{

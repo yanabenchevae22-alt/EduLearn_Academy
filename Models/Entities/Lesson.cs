@@ -3,7 +3,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-public class Lesson
+public class Lesson : IEntities
 {
     [Key]
     public int Id { get; set; }
