@@ -1,10 +1,12 @@
-﻿using System;
+﻿using EduLearn_Academy.Models;
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 public class Certificate
 {
 
-    public class Certificate : IEntities
-    {
+   
         [Key]
         public int Id { get; set; }
 
@@ -14,6 +16,6 @@ public class Certificate
         public int Grade { get; set; }
 
         public User User { get; set; } = null!;
-    }
+    
 
 }

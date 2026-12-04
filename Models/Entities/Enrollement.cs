@@ -1,4 +1,7 @@
-﻿using System;
+﻿using EduLearn_Academy.Models;
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 public class Enrollement
 {

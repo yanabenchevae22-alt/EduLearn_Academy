@@ -1,10 +1,11 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-public class Quiz
+public class Quiz : IEntities
 {
 
-    public class Quiz : IEntities
-    {
+    
         [Key]
         public int Id { get; set; }
 
@@ -26,6 +27,6 @@ public class Quiz
 
         public ICollection<QuizResult> QuizResults { get; set; }
             = new List<QuizResult>();
-    }
+    
 
 }

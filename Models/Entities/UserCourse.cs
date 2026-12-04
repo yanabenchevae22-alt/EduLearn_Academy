@@ -1,12 +1,16 @@
-﻿using System;
+﻿using EduLearn_Academy.Models;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.ComponentModel.DataAnnotations.Schema;
+
+
 
 public class UserCourse : IEntities
 {
 
+
     [PrimaryKey(nameof(IdUser), nameof(TheIdCourse))]
-    public class UserCourse
-    {
-        public int IdUser { get; set; }
+    public int IdUser { get; set; }
 
         public int TheIdCourse { get; set; }
 
@@ -15,7 +19,5 @@ public class UserCourse : IEntities
 
         [ForeignKey(nameof(TheIdCourse))]
         public Course Course { get; set; } = null!;
-    }
-
 }
 

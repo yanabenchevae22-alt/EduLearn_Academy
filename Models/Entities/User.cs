@@ -1,9 +1,9 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Identity;
 
 namespace EduLearn_Academy.Models
 {
-    public class User 
 
         public class User
         {
@@ -34,8 +34,8 @@ namespace EduLearn_Academy.Models
             public ICollection<UserCourse> UserCourses { get; set; }
                 = new List<UserCourse>();
 
-            public ICollection<Enrollment> Enrollments { get; set; }
-                = new List<Enrollment>();
+            public ICollection<Enrollement> Enrollements { get; set; }
+                = new List<Enrollement>();
 
             public ICollection<PromoCode> PromoCodes { get; set; }
                 = new List<PromoCode>();
@@ -49,5 +49,5 @@ namespace EduLearn_Academy.Models
 
 
 
-    }
+    
 }

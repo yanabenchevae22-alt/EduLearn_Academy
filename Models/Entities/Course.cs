@@ -1,9 +1,9 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 
 public class Course : IEntities
 {
-	public Course()
-	{
+	
         [Key]
         public int Id { get; set; }
 

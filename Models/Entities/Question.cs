@@ -1,10 +1,10 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-public class Question
+public class Question : IEntities
 {
 
-    public class Question : IEntities
-    {
         [Key]
         public int Id { get; set; }
 
@@ -19,6 +19,6 @@ public class Question
         public string TextOfQuestion { get; set; } = null!;
 
         public Quiz Quiz { get; set; } = null!;
-    }
+    
 
 }

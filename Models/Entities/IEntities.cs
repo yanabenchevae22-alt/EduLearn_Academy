@@ -1,6 +1,6 @@
 ﻿using System;
 
-public Interface IEntities 
+public interface IEntities 
 {
 	public int Id { get; set; }
 }

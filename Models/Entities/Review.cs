@@ -1,10 +1,11 @@
-﻿using System;
+﻿using EduLearn_Academy.Models;
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-public class Review
+public class Review : IEntities
 {
 
-    public class Review : IEntities
-    {
         [Key]
         public int Id { get; set; }
 
@@ -15,6 +16,6 @@ public class Review
         public string? Feedback { get; set; }
 
         public User User { get; set; } = null!;
-    }
+    
 
 }

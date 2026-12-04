@@ -1,4 +1,6 @@
-﻿using System;
+﻿using EduLearn_Academy.Models;
+using System;
+using System.ComponentModel.DataAnnotations;
 
 public class Role : IEntities
 {
