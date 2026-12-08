@@ -1,7 +1,10 @@
-﻿using System;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 public class InMemoryRepository<T> : IRepository<T>
-    where T : class, IEntity
+    where T : class, IEntities
 {
     private readonly List<T> _items = new List<T>();
 
@@ -12,7 +15,7 @@ public class InMemoryRepository<T> : IRepository<T>
 
     public Task<T?> GetByIdAsync(int id)
     {
-        var item = _items.FirstOrDefault(x => x.Id == id);
+        T? item = _items.FirstOrDefault(x => x.Id == id);
         return Task.FromResult(item);
     }
 
@@ -34,7 +37,7 @@ public class InMemoryRepository<T> : IRepository<T>
 
     public Task UpdateAsync(T entity)
     {
-        var existing = _items.FirstOrDefault(x => x.Id == entity.Id);
+        T? existing = _items.FirstOrDefault(x => x.Id == entity.Id);
 
         if (existing != null)
         {
@@ -47,7 +50,7 @@ public class InMemoryRepository<T> : IRepository<T>
 
     public Task DeleteAsync(int id)
     {
-        var existing = _items.FirstOrDefault(x => x.Id == id);
+        T? existing = _items.FirstOrDefault(x => x.Id == id);
 
         if (existing != null)
         {
@@ -57,5 +60,3 @@ public class InMemoryRepository<T> : IRepository<T>
         return Task.CompletedTask;
     }
 }
-
-

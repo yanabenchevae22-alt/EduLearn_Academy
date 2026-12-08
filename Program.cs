@@ -1,36 +1,59 @@
-namespace EduLearn_Academy
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Microsoft.Extensions.DependencyInjection;
+
+public class Program
 {
-    public class Program
+    public static async Task Main(string[] args)
     {
-        public static void Main(string[] args)
+        var builder = WebApplication.CreateBuilder(args);
+
+        // Add services to the container.
+        builder.Services.AddControllersWithViews();
+        builder.Services.AddSingleton(typeof(IRepository<>), typeof(InMemoryRepository<>));
+
+        var app = builder.Build();
+
+        await SeedDataAsync(app.Services);
+
+        // Configure the HTTP request pipeline.
+        if (!app.Environment.IsDevelopment())
         {
-            var builder = WebApplication.CreateBuilder(args);
+            app.UseExceptionHandler("/Home/Error");
+            // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+            app.UseHsts();
+        }
 
-            // Add services to the container.
-            builder.Services.AddControllersWithViews();
+        app.UseHttpsRedirection();
+        app.UseStaticFiles();
 
-            var app = builder.Build();
+        app.UseRouting();
 
-            // Configure the HTTP request pipeline.
-            if (!app.Environment.IsDevelopment())
-            {
-                app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-                app.UseHsts();
-            }
+        app.UseAuthorization();
 
-            app.UseHttpsRedirection();
-            app.UseStaticFiles();
+        app.MapControllerRoute(
+            name: "default",
+            pattern: "{controller=Home}/{action=Index}/{id?}");
 
-            app.UseRouting();
+        app.Run();
+    }
 
-            app.UseAuthorization();
+    private static async Task SeedDataAsync(IServiceProvider services)
+    {
+        using var scope = services.CreateScope();
+        var courseRepository = scope.ServiceProvider.GetRequiredService<IRepository<Course>>();
 
-            app.MapControllerRoute(
-                name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}");
+        var courses = new List<Course>
+        {
+            new Course { Id = 1, CourseName = "Програмиране" },
+            new Course { Id = 2, CourseName = "Математика" },
+            new Course { Id = 3, CourseName = "Чужди езици" }
+        };
 
-            app.Run();
+        foreach (var course in courses)
+        {
+            await courseRepository.AddAsync(course);
         }
     }
 }
