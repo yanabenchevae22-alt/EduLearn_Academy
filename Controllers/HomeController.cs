@@ -13,10 +13,19 @@ public class HomeController : Controller
         _courseRepository = courseRepository;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? search)
     {
         var courses = await _courseRepository.GetAllAsync();
         var model = courses.Select(course => course.CourseName).ToList();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            model = model
+                .Where(name => name.Contains(search, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+
+        ViewData["Search"] = search;
         return View(model);
     }
 

@@ -4,54 +4,41 @@
     ViewData["Title"] = "EduLearn Academy";
 }
 
-<div class="text-center">
-    <h1 class="display-4">EduLearn Academy</h1>
-    <p>Училищна платформа за курсове и онлайн обучение</p>
-</div>
-
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">@TempData["Error"]</div>
-}
-
-@if (TempData["Bmr"] != null)
-{
-    <div class="alert alert-success">
-        BMR: @TempData["Bmr"] kcal/day, TDEE: @TempData["Tdee"] kcal/day
+<div class="container py-4">
+    <div class="text-center mb-5">
+        <h1 class="display-4">EduLearn Academy</h1>
+        <p class="lead">Училищна платформа за курсове и онлайн обучение</p>
     </div>
-}
 
-<h2>Каталог с курсове</h2>
-<ul>
-    @foreach (var courseName in Model)
+    <h2 class="mb-3">Каталог с курсове</h2>
+
+    <form method="get" asp-controller="Home" asp-action="Index" class="row g-2 mb-4">
+        <div class="col-auto">
+            <input type="search" name="search" class="form-control" placeholder="Търсане по предмет..." value="@ViewData["Search"]" />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Търсане</button>
+        </div>
+    </form>
+
+    @if (Model.Any())
     {
-        <li>@courseName</li>
+        <div class="row">
+            @foreach (var courseName in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@courseName</h5>
+                            <p class="card-text">Курс по темата „@courseName“.</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
     }
-</ul>
-
-<h2>Калкулатор BMR/TDEE</h2>
-<form asp-action="BmrTdee" method="post">
-    @Html.AntiForgeryToken()
-    <div class="form-group">
-        <label>Тренировка</label>
-        <select name="Workout" class="form-control">
-            <option value="Box">Бокс (премиум)</option>
-            <option value="Crossfit">Кроссфит (премиум)</option>
-            <option value="Yoga">Йога (премиум)</option>
-            <option value="Outdoor">Планински спорт</option>
-        </select>
-    </div>
-    <div class="form-group">
-        <label>Вес (кг)</label>
-        <input type="text" name="Weight" class="form-control" />
-    </div>
-    <div class="form-group">
-        <label>Височина (см)</label>
-        <input type="text" name="Height" class="form-control" />
-    </div>
-    <div class="form-group">
-        <label>Възраст (г)</label>
-        <input type="text" name="Age" class="form-control" />
-    </div>
-    <button type="submit" class="btn btn-primary">Изчисли</button>
-</form>
+    else
+    {
+        <p>Няма намерени курсове.</p>
+    }
+</div>
