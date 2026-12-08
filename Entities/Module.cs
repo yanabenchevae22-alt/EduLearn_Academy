@@ -1,7 +1,5 @@
-﻿using System;
-
+using System;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 public class Module : IEntities
 {
@@ -16,7 +14,6 @@ public class Module : IEntities
 
     public DateTime EndDate { get; set; }
 
-    [ForeignKey(nameof(Course))]
     public int IdForCourse { get; set; }
 
     public Course Course { get; set; } = null!;

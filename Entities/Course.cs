@@ -1,15 +1,14 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 public class Course : IEntities
 {
-	
-        [Key]
-        public int Id { get; set; }
+    [Key]
+    public int Id { get; set; }
 
-        [Required]
-        [StringLength(45)]
-        public string CourseName { get; set; } = null!;
+    [Required]
+    [StringLength(45)]
+    public string CourseName { get; set; } = null!;
 
     public DateTime StartDate { get; set; }
 
@@ -20,5 +19,4 @@ public class Course : IEntities
     public ICollection<Module> Modules { get; set; } = new List<Module>();
 
     public ICollection<UserCourse> UserCourses { get; set; } = new List<UserCourse>();
-   }
 }
