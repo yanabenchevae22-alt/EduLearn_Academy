@@ -1,32 +1,64 @@
-using System.Diagnostics;
-using EduLearn_Academy.Models;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 
-namespace EduLearn_Academy.Controllers
+public class HomeController : Controller
 {
-    public class HomeController : Controller
+    private readonly ILogger<HomeController> _logger;
+    private readonly IRepository<Course> _courseRepository;
+
+    public HomeController(ILogger<HomeController> logger, IRepository<Course> courseRepository)
     {
-        private readonly ILogger<HomeController> _logger;
+        _logger = logger;
+        _courseRepository = courseRepository;
+    }
 
-        public HomeController(ILogger<HomeController> logger)
+    public async Task<IActionResult> Index()
+    {
+        var courses = await _courseRepository.GetAllAsync();
+        var model = courses.Select(course => course.CourseName).ToList();
+        return View(model);
+    }
+
+    public async Task<IActionResult> Privacy()
+    {
+        await Task.CompletedTask;
+        return View();
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> BmrTdee(string Workout, string Weight, string Height, string Age)
+    {
+        await Task.CompletedTask;
+
+        if (!WorkoutAccess.IsPremium(Workout))
         {
-            _logger = logger;
+            TempData["Error"] = "Тренировката трябва да е премиум.";
+            return RedirectToAction("Index");
         }
 
-        public IActionResult Index()
+        if (!double.TryParse(Weight, out double weight) || weight <= 0 ||
+            !double.TryParse(Height, out double height) || height <= 0 ||
+            !int.TryParse(Age, out int age) || age <= 0)
         {
-            return View();
+            TempData["Error"] = "Моля, въведете валидни положителни числа за вес, височина и възраст.";
+            return RedirectToAction("Index");
         }
 
-        public IActionResult Privacy()
+        if (!BmrTdeeService.TryCalculateBmrTdee(weight, height, age, out double bmr, out double tdee))
         {
-            return View();
+            TempData["Error"] = "Невалидни входни данни за изчисляване на BMR/TDEE.";
+            return RedirectToAction("Index");
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new User { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        TempData["Bmr"] = bmr.ToString();
+        TempData["Tdee"] = tdee.ToString();
+        return RedirectToAction("Index");
+    }
+
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public async Task<IActionResult> Error()
+    {
+        await Task.CompletedTask;
+        return View();
     }
 }
